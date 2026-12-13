@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Brand Colors */
+    --primary: #003959;
+    --primary-container: #205072;
+    --secondary: #006a69;
+    --secondary-fixed-dim: #73d6d5;
+    --tertiary: #003e2a;
+    
+    /* Surface Philosophy */
+    --surface: #eaffe9;
+    --surface-container-low: #d8fddb;
+    --surface-container: #d2f7d5;
+    --surface-container-high: #cdf2d0;
+    --surface-container-highest: #c7ecca;
+    --surface-container-lowest: #ffffff;
+    
+    /* Content Colors */
+    --on-surface: #02210c;
+    --on-surface-variant: #42474e;
+    
+    /* Typefaces (system fallbacks; no network font dependency) */
+    --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Typography Scales */
+  h1, .display-lg {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  h2, h3, .headline-md {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+
+  .title-sm {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* No-Line Rule: Define sections via color shifts, not borders */
+  .section-divide {
+    background-color: var(--surface-container-low);
+  }
+
+  /* Glassmorphism Rule */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Signature Gradient Rule */
+  .signature-gradient {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-fixed-dim) 100%);
+  }
+
+  /* Ambient Shadow Rule */
+  .ambient-shadow {
+    box-shadow: 0 16px 64px rgba(2, 33, 12, 0.08); /* Tinted shadow based on on-surface */
+  }
+
+  /* Ghost Border fallback */
+  .ghost-border {
+    border: 1px solid rgba(114, 120, 126, 0.15); /* outline_variant @ 15% */
+  }
+
+  /* Minimalist Input Rule */
+  .minimalist-input {
+    border: none;
+    border-bottom: 2px solid rgba(114, 120, 126, 0.3);
+    background: transparent;
+    transition: border-color 0.3s ease;
+  }
+  .minimalist-input:focus {
+    outline: none;
+    border-color: var(--secondary);
+  }
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-secondary: var(--secondary);
+  --color-secondary-fixed-dim: var(--secondary-fixed-dim);
+  --color-tertiary: var(--tertiary);
+  --color-surface: var(--surface);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
 }
